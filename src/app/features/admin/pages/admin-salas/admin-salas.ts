@@ -145,8 +145,7 @@ export class AdminSalasPage implements OnInit {
 
   alternarEstadoButaca(b: ButacaFisicaAdmin) {
     if (this.cambiandoButacaId()) return;
-    const actual = (b.estadoOperativo || 'ACTIVA').toUpperCase();
-    const nuevoEstado = actual.includes('CLAUS') ? 'ACTIVA' : 'CLAUSURADA';
+    const nuevoEstado = this.esClausurada(b) ? 'HABILITADA' : 'NO_APTA';
     this.cambiandoButacaId.set(b.idButaca);
 
     this.http
@@ -168,7 +167,7 @@ export class AdminSalasPage implements OnInit {
   }
 
   esClausurada(b: ButacaFisicaAdmin): boolean {
-    const est = (b.estadoOperativo || 'ACTIVA').toUpperCase();
-    return est.includes('CLAUS') || est.includes('MANT') || est.includes('INACT');
+    const est = (b.estadoOperativo || 'HABILITADA').toUpperCase();
+    return est.includes('NO_APT') || est.includes('CLAUS') || est.includes('MANT') || est.includes('INACT');
   }
 }
